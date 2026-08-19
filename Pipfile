@@ -15,7 +15,6 @@ ipdb = "==0.13.9"
 importlib-metadata = "==6.0.0"
 importlib-resources = "==5.10.0"
 faker = "==14.2.0"
-sqlalchemy-serializer = "*"
 
 [requires]
 python_full_version = "3.8.13"

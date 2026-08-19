@@ -1,6 +1,5 @@
 from app import app
 from models import db, Earthquake
-from sqlalchemy_serializer import SerializerMixin
 
 
 class TestEarthquake:
@@ -13,7 +12,7 @@ class TestEarthquake:
         assert isinstance(quake, Earthquake)
 
     def test_has_attributes(self):
-        '''can be instantiated with an id, magnitude, location, year.'''
+        '''can be instantiated with a magnitude, location, and year.'''
         quake = Earthquake(magnitude=9.5, location="Chile", year=1960)
         assert quake.id is None  # Not persisted in database yet
         assert quake.magnitude == 9.5
@@ -21,12 +20,6 @@ class TestEarthquake:
         assert quake.year == 1960
 
     def test_superclasses(self):
-        '''inherits from db.Model and SerializerMixin'''
+        '''inherits from db.Model'''
         quake = Earthquake()
         assert isinstance(quake, db.Model)
-        assert isinstance(quake, SerializerMixin)
-
-    def test_dictionary(self):
-        '''to_dict() result'''
-        quake = Earthquake(magnitude=9.5, location="Chile", year=1960)
-        assert quake.to_dict()

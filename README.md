@@ -7,8 +7,8 @@ tools (maps, graphs) to visualize.
 
 ## Features
 
-- A single `Earthquake` model backed by SQLAlchemy and made JSON-serializable
-  with `sqlalchemy-serializer`.
+- A single `Earthquake` model backed by SQLAlchemy (`db.Model`), serialized to
+  JSON in the view functions.
 - Alembic/Flask-Migrate migrations to create and maintain the `earthquakes`
   table.
 - A seed script that loads real sample seismic history.
